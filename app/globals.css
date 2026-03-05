@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────
+   DESIGN TOKENS — never hardcode hex in components
+   ───────────────────────────────────────── */
+:root {
+  --color-primary: #0D9488;       /* Deep teal */
+  --color-background: #0A0F0F;    /* Near black */
+  --color-surface: #111918;       /* Card / elevated surfaces */
+  --color-off-white: #F0F7F4;     /* Body text */
+  --color-accent: #F59E0B;        /* Warm amber — CTAs only */
+  --color-muted: #8A9E9A;         /* Secondary text */
+
+  /* Glow helpers */
+  --glow-teal: 0 0 20px rgba(13, 148, 136, 0.35);
+  --glow-teal-strong: 0 0 40px rgba(13, 148, 136, 0.5);
+  --glow-amber: 0 0 20px rgba(245, 158, 11, 0.4);
+
+  /* Spacing rhythm */
+  --section-padding: clamp(4rem, 8vw, 7rem);
+}
+
+/* ─────────────────────────────────────────
+   BASE RESET & DEFAULTS
+   ───────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* prevent scroll jump when modal/drawer opens */
+  scroll-padding-top: 80px;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-off-white);
+  font-family: var(--font-dm-mono), 'Courier New', monospace;
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Subtle noise texture overlay */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* ─────────────────────────────────────────
+   TYPOGRAPHY SCALE
+   ───────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-syne), sans-serif;
+  color: var(--color-off-white);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+p, li, label, input, textarea {
+  font-family: var(--font-dm-mono), monospace;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ─────────────────────────────────────────
+   SECTION LAYOUT UTILITY
+   ───────────────────────────────────────── */
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--section-padding) clamp(1.25rem, 5vw, 3rem);
+}
+
+.section-heading {
+  font-family: var(--font-syne), sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--color-off-white);
+  letter-spacing: -0.03em;
+  margin-bottom: 3rem;
+}
+
+.section-heading span {
+  color: var(--color-primary);
+}
+
+/* ─────────────────────────────────────────
+   TEAL GLOW UTILITIES
+   ───────────────────────────────────────── */
+.glow-teal {
+  box-shadow: var(--glow-teal);
+}
+
+.glow-teal-text {
+  text-shadow: 0 0 20px rgba(13, 148, 136, 0.6);
+}
+
+/* ─────────────────────────────────────────
+   SCROLLBAR STYLING
+   ───────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 3px;
+}
+
+/* ─────────────────────────────────────────
+   SELECTION
+   ───────────────────────────────────────── */
+::selection {
+  background: rgba(13, 148, 136, 0.3);
+  color: var(--color-off-white);
+}
+
+/* ─────────────────────────────────────────
+   NOISE TEXTURE PSEUDO-ELEMENT (body overlay)
+   ───────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Ensure content sits above noise layer */
+#__next,
+main {
+  position: relative;
+  z-index: 1;
+}
