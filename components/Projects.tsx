@@ -14,49 +14,6 @@ interface Project {
   url: string | null  // null = link not added yet
 }
 
-const projects: Project[] = [
-  {
-    title: 'Lab Result Interpreter',
-    description:
-      'Upload a lab report — get a plain-language explanation of every result. Built for the 1 billion people who receive confusing medical data each year.',
-    stack: ['Next.js', 'Claude API', 'Vercel'],
-    status: 'live',
-    url: 'https://lab-buddy-woad.vercel.app/app',
-  },
-  {
-    title: 'Brain Health Ebook',
-    description:
-      "13-chapter science-backed guide to preventing Alzheimer's — built from AI-structured research and fully humanized for a general audience.",
-    stack: ['Claude', 'Research synthesis', 'Gumroad'],
-    status: 'in-review',
-    url: 'https://drive.google.com/drive/folders/13DlP17tlsdLFFnf0MOp808dMZH8s4Flk?usp=drive_link',
-  },
-  {
-    title: 'Social Media Content System',
-    description:
-      'Multi-brand content tool with custom AI skills, brand discovery forms, and automated client briefs. Built for content agencies.',
-    stack: ['React', 'Vercel', 'Claude API', 'Google Sheets'],
-    status: 'deployed',
-    url: null, // TODO: add your link here
-  },
-  {
-    title: 'AI Video Creation Workflow',
-    description:
-      'Template-based system for creating satisfying build-from-scratch social media videos for small businesses using AI image generation.',
-    stack: ['Kling AI', 'Prompt Engineering', 'CapCut'],
-    status: 'in-use',
-    url: null, // TODO: add your link here
-  },
-  {
-    title: 'Baby Gear Cleaning Service',
-    description:
-      'Market research and launch strategy for a pickup and delivery baby gear cleaning service in Constanta, Romania. Market gap validated.',
-    stack: ['Market Research', 'Google Forms', 'Facebook'],
-    status: 'validating',
-    url: null, // TODO: add your link here
-  },
-]
-
 const statusConfig: Record<Status, { label: string; className: string }> = {
   live: {
     label: 'Live',
@@ -190,7 +147,7 @@ function ProjectCard({ project, index, inView }: { project: Project; index: numb
   )
 }
 
-export default function Projects() {
+export default function Projects({ projects }: { projects: Project[] }) {
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { once: true, margin: '-60px' })
 

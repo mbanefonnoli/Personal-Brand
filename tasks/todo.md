@@ -44,7 +44,8 @@
 - [x] `README.md` — setup and deployment instructions
 - [x] Build passes clean (✓ Compiled successfully, zero errors, zero warnings)
 - [ ] Replace `public/og-image.png` with a real 1200×630 image (you do this)
-- [ ] Add Formspree endpoint in `components/Contact.tsx` (you do this)
+- [x] Add Formspree endpoint in `components/Contact.tsx` → https://formspree.io/f/xeerolln
+- [x] Sanity CMS integrated (studio at /studio, project ID: 4xwqgi9d)
 - [ ] Deploy to Vercel
 
 ---

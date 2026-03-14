@@ -30,7 +30,12 @@ const fadeUp = {
   }),
 }
 
-export default function About() {
+interface Stat {
+  value: string
+  label: string
+}
+
+export default function About({ stats }: { stats: Stat[] }) {
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
@@ -92,11 +97,7 @@ export default function About() {
 
             {/* Small stat row */}
             <div className="mt-8 flex gap-8">
-              {[
-                { value: '10+', label: 'Years engineering' },
-                { value: '5+', label: 'AI products built' },
-                { value: '2', label: 'Markets active' },
-              ].map((stat) => (
+              {stats.map((stat) => (
                 <div key={stat.label}>
                   <p className="font-syne font-bold text-2xl text-[var(--color-primary)]">
                     {stat.value}

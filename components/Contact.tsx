@@ -4,46 +4,16 @@ import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { track } from '@vercel/analytics'
 
-const contactBlocks = [
-  {
-    label: 'Email',
-    value: 'mbanefonnoli@yahoo.com',
-    href: 'mailto:mbanefonnoli@yahoo.com',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" strokeWidth="1.4"/>
-        <path d="M2 7l8 5 8-5" stroke="currentColor" strokeWidth="1.4"/>
-      </svg>
-    ),
-  },
-  {
-    label: 'LinkedIn',
-    value: 'linkedin.com/in/mbanefo-nnoli-598600126',
-    href: 'https://linkedin.com/in/mbanefo-nnoli-598600126',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" strokeWidth="1.4"/>
-        <path d="M6 8.5v6M6 5.5v.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
-        <path d="M10 14.5v-3.5a2 2 0 114 0v3.5M10 8.5v6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
-      </svg>
-    ),
-  },
-  {
-    label: 'Location',
-    value: 'Constanta, Romania · Open to remote EU',
-    href: null,
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path d="M10 2a5.5 5.5 0 015.5 5.5c0 3.5-5.5 10.5-5.5 10.5S4.5 11 4.5 7.5A5.5 5.5 0 0110 2z" stroke="currentColor" strokeWidth="1.4"/>
-        <circle cx="10" cy="7.5" r="1.5" stroke="currentColor" strokeWidth="1.4"/>
-      </svg>
-    ),
-  },
-]
+interface ContactInfo {
+  email: string
+  linkedinUrl: string
+  location: string
+  availabilityText: string
+}
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error'
 
-export default function Contact() {
+export default function Contact({ contactInfo }: { contactInfo: ContactInfo }) {
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { once: true, margin: '-60px' })
 
@@ -59,7 +29,7 @@ export default function Contact() {
     setFormState('submitting')
 
     try {
-      const res = await fetch('YOUR_FORMSPREE_ENDPOINT', {
+      const res = await fetch('https://formspree.io/f/xeerolln', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(form),
@@ -102,9 +72,7 @@ export default function Contact() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            I&apos;m open to engineering roles, AI freelance projects, and product
-            collaborations.{' '}
-            <span className="text-[var(--color-off-white)]">Remote or Romania-based.</span>
+            {contactInfo.availabilityText}
           </motion.p>
 
           {/* Three contact blocks */}
@@ -114,39 +82,42 @@ export default function Contact() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            {contactBlocks.map((block) => {
-              const inner = (
-                <div className="group flex flex-col items-center text-center gap-3 bg-[var(--color-surface)] border border-white/5 rounded-sm p-5 transition-all duration-300 hover:border-[var(--color-primary)] cursor-pointer"
-                  style={{ transition: 'border-color 0.3s, box-shadow 0.3s' }}
-                >
-                  <span className="text-[var(--color-muted)] group-hover:text-[var(--color-primary)] transition-colors duration-200">
-                    {block.icon}
-                  </span>
-                  <div>
-                    <p className="font-syne font-semibold text-xs text-[var(--color-muted)] uppercase tracking-wider mb-1">
-                      {block.label}
-                    </p>
-                    <p className="font-mono text-xs text-[var(--color-off-white)] break-all leading-relaxed">
-                      {block.value}
-                    </p>
-                  </div>
+            {/* Email */}
+            <a href={`mailto:${contactInfo.email}`} onClick={() => track('contact_click_email')}>
+              <div className="group flex flex-col items-center text-center gap-3 bg-[var(--color-surface)] border border-white/5 rounded-sm p-5 transition-all duration-300 hover:border-[var(--color-primary)] cursor-pointer" style={{ transition: 'border-color 0.3s' }}>
+                <span className="text-[var(--color-muted)] group-hover:text-[var(--color-primary)] transition-colors duration-200">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" strokeWidth="1.4"/><path d="M2 7l8 5 8-5" stroke="currentColor" strokeWidth="1.4"/></svg>
+                </span>
+                <div>
+                  <p className="font-syne font-semibold text-xs text-[var(--color-muted)] uppercase tracking-wider mb-1">Email</p>
+                  <p className="font-mono text-xs text-[var(--color-off-white)] break-all leading-relaxed">{contactInfo.email}</p>
                 </div>
-              )
+              </div>
+            </a>
 
-              return block.href ? (
-                <a
-                  key={block.label}
-                  href={block.href}
-                  target={block.href.startsWith('http') ? '_blank' : undefined}
-                  rel={block.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  onClick={() => track(`contact_click_${block.label.toLowerCase()}`)}
-                >
-                  {inner}
-                </a>
-              ) : (
-                <div key={block.label}>{inner}</div>
-              )
-            })}
+            {/* LinkedIn */}
+            <a href={contactInfo.linkedinUrl} target="_blank" rel="noopener noreferrer" onClick={() => track('contact_click_linkedin')}>
+              <div className="group flex flex-col items-center text-center gap-3 bg-[var(--color-surface)] border border-white/5 rounded-sm p-5 transition-all duration-300 hover:border-[var(--color-primary)] cursor-pointer" style={{ transition: 'border-color 0.3s' }}>
+                <span className="text-[var(--color-muted)] group-hover:text-[var(--color-primary)] transition-colors duration-200">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" strokeWidth="1.4"/><path d="M6 8.5v6M6 5.5v.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/><path d="M10 14.5v-3.5a2 2 0 114 0v3.5M10 8.5v6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg>
+                </span>
+                <div>
+                  <p className="font-syne font-semibold text-xs text-[var(--color-muted)] uppercase tracking-wider mb-1">LinkedIn</p>
+                  <p className="font-mono text-xs text-[var(--color-off-white)] break-all leading-relaxed">{contactInfo.linkedinUrl.replace('https://', '')}</p>
+                </div>
+              </div>
+            </a>
+
+            {/* Location */}
+            <div className="flex flex-col items-center text-center gap-3 bg-[var(--color-surface)] border border-white/5 rounded-sm p-5">
+              <span className="text-[var(--color-muted)]">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2a5.5 5.5 0 015.5 5.5c0 3.5-5.5 10.5-5.5 10.5S4.5 11 4.5 7.5A5.5 5.5 0 0110 2z" stroke="currentColor" strokeWidth="1.4"/><circle cx="10" cy="7.5" r="1.5" stroke="currentColor" strokeWidth="1.4"/></svg>
+              </span>
+              <div>
+                <p className="font-syne font-semibold text-xs text-[var(--color-muted)] uppercase tracking-wider mb-1">Location</p>
+                <p className="font-mono text-xs text-[var(--color-off-white)] break-all leading-relaxed">{contactInfo.location}</p>
+              </div>
+            </div>
           </motion.div>
 
           {/* Contact form */}

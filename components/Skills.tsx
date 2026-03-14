@@ -3,18 +3,6 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 
-const engineering = [
-  'ESP32', 'Raspberry Pi', 'Arduino', 'PCB Design',
-  'LabVIEW', 'MATLAB', 'OrCAD', 'Proteus',
-  'C', 'C++', 'Embedded Systems', 'IoT', 'TCP/IP',
-]
-
-const aiAndSoftware = [
-  'Claude API', 'Prompt Engineering', 'Next.js', 'React',
-  'Python', 'Node.js', 'Tailwind CSS', 'Vercel',
-  'FastAPI', 'Git',
-]
-
 const container = {
   hidden: {},
   visible: {
@@ -86,7 +74,7 @@ function TagGroup({
   )
 }
 
-export default function Skills() {
+export default function Skills({ engineering, aiAndSoftware }: { engineering: string[]; aiAndSoftware: string[] }) {
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
 

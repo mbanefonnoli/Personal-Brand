@@ -4,50 +4,13 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 
 interface TimelineEntry {
+  _id: string
   role: string
-  org: string
+  organization: string
   period: string
   type: 'education' | 'work'
+  order: number
 }
-
-const entries: TimelineEntry[] = [
-  {
-    role: 'MSc IT for Telecommunications',
-    org: 'Gheorghe Asachi University, Romania',
-    period: '2021 – 2023',
-    type: 'education',
-  },
-  {
-    role: 'System Engineer',
-    org: 'Silicon Service, Iași, Romania',
-    period: 'Jan 2022 – Dec 2022',
-    type: 'work',
-  },
-  {
-    role: 'Hardware Engineering Intern',
-    org: 'Vitesco Technologies, Iași, Romania',
-    period: 'Jun 2020 – Jul 2020',
-    type: 'work',
-  },
-  {
-    role: 'IT Support Intern',
-    org: 'SCC, Iași, Romania',
-    period: 'Jun 2018 – Aug 2018',
-    type: 'work',
-  },
-  {
-    role: 'IT Support Specialist',
-    org: 'Transmission Company of Nigeria, Abuja',
-    period: 'Jan 2015 – Feb 2016',
-    type: 'work',
-  },
-  {
-    role: 'National Diploma, Computer Engineering',
-    org: 'Federal Polytechnic Nekede, Nigeria',
-    period: '2013 – 2015',
-    type: 'education',
-  },
-]
 
 function TimelineItem({
   entry,
@@ -75,7 +38,7 @@ function TimelineItem({
             <p className="font-syne font-semibold text-sm text-[var(--color-off-white)] leading-snug">
               {entry.role}
             </p>
-            <p className="font-mono text-xs text-[var(--color-muted)] mt-1">{entry.org}</p>
+            <p className="font-mono text-xs text-[var(--color-muted)] mt-1">{entry.organization}</p>
             <p className="font-mono text-xs text-[var(--color-primary)] mt-1.5">{entry.period}</p>
           </div>
         )}
@@ -104,7 +67,7 @@ function TimelineItem({
             <p className="font-syne font-semibold text-sm text-[var(--color-off-white)] leading-snug">
               {entry.role}
             </p>
-            <p className="font-mono text-xs text-[var(--color-muted)] mt-1">{entry.org}</p>
+            <p className="font-mono text-xs text-[var(--color-muted)] mt-1">{entry.organization}</p>
             <p className="font-mono text-xs text-[var(--color-primary)] mt-1.5">{entry.period}</p>
           </div>
         )}
@@ -114,7 +77,7 @@ function TimelineItem({
   )
 }
 
-export default function Timeline() {
+export default function Timeline({ entries }: { entries: TimelineEntry[] }) {
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { once: true, margin: '-60px' })
 
@@ -155,7 +118,7 @@ export default function Timeline() {
 
           <div className="flex flex-col gap-10">
             {entries.map((entry, i) => (
-              <TimelineItem key={`${entry.role}-${i}`} entry={entry} index={i} inView={inView} />
+              <TimelineItem key={entry._id} entry={entry} index={i} inView={inView} />
             ))}
           </div>
         </div>
