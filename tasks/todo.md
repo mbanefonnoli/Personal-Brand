@@ -46,7 +46,9 @@
 - [ ] Replace `public/og-image.png` with a real 1200×630 image (you do this)
 - [x] Add Formspree endpoint in `components/Contact.tsx` → https://formspree.io/f/xeerolln
 - [x] Sanity CMS integrated (studio at /studio, project ID: 4xwqgi9d)
-- [ ] Deploy to Vercel
+- [x] Add God's Coffee (https://www.godscoffee.ro/) as lead project
+- [ ] Move project/timeline content into Sanity (currently rendering code fallbacks)
+- [x] Deploy to Vercel → https://personal-brand-fawn.vercel.app/
 
 ---
 
